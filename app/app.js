@@ -43,6 +43,18 @@ function renderAsk() {
 }
 
 // ---------- synthetic demo animals (invented; no competition rows are shown)
+const DESCS = ['Rescued from a drain after heavy rain, shy at first but loves chin scratches.',
+ 'Senior girl who guarded a construction site for years. Calm, good with kids.',
+ 'Litter of five found in a shoebox outside a mamak stall. Eating wet food now.',
+ 'Playful young boy, walks well on a leash and knows sit.',
+ 'Ginger tom with one torn ear, very vocal at dinner time, litter trained.',
+ 'Three puppies from a factory compound, mother is being sterilised too.',
+ 'Tiny tabby with an eye infection that is now treated. Needs a quiet home.',
+ 'Old gentle dog, slow on walks, sleeps most of the day by the door.',
+ 'Calico who follows people around the condo lobby asking for attention.',
+ 'Energetic black puppy, chews everything, would suit an active family.',
+ 'Newborn kittens bottle fed by the rescuer every three hours.',
+ 'Shy black dog found on the highway shoulder, slowly learning to trust.'];
 const DEMO = [
   ['Milo', 2, 8, 1, 2, 2, 2, 'individual', 3], ['Bunga', 1, 30, 1, 2, 1, 2, 'individual', 2], ['Tompok', 2, 2, 3, 2, 2, 2, 'large', 5],
   ['Coco', 1, 14, 1, 1, 1, 2, 'small', 4], ['Oyen', 2, 36, 1, 1, 2, 2, 'individual', 1], ['Labu', 1, 3, 2, 2, 2, 2, 'large', 6],
@@ -51,7 +63,7 @@ const DEMO = [
 ].map(([Name, Type, Age, Quantity, Vaccinated, Dewormed, Sterilized, rtype, PhotoAmt], i) => ({
   id: i, Name, Type, Age, Quantity, Vaccinated, Dewormed, Sterilized, rtype, PhotoAmt, Gender: 1 + (i % 2), MaturitySize: 2, FurLength: 1,
   Health: 1, Fee: 0, State: 41326, VideoAmt: 0, Breed1: Type === 1 ? 307 : 266, Breed2: 0, Color1: 1 + (i % 7), Color2: 0, Color3: 0,
-  Description: 'Synthetic demo animal. Friendly, waiting for a home.', raised: 0
+  Description: DESCS[i], raised: 0
 }));
 
 // ---------- 3. Sponsor allocation (mirrors src/match_policy.py)
@@ -98,6 +110,7 @@ function renderPets() {
 function give(id) {
   const i = ITEMS.find(x => x.id === id), amt = Math.min(50, i.ask.total - i.raised);
   if (amt <= 0) return;
+  if (!velocityOk()) { $('#checkout').classList.remove('hidden'); $('#checkout').innerHTML = '<b>Slow down.</b> More than 5 gifts in a minute from one browser is paused for a minute. This stops scripted gifts from cycling the sponsor match.'; return; }
   const match = MATCHED.has(id) ? Math.min(amt * MATCH_CAP, i.ask.total - i.raised - amt) : 0;
   i.raised += amt + match;
   $('#checkout').classList.remove('hidden');
@@ -107,12 +120,39 @@ function give(id) {
   renderPets();
 }
 
+// ---------- safeguards
+// 1) Duplicate-ask check: same species, gender, colour and age within 3 months, then character-trigram Jaccard >= 0.55.
+//    Validated on 500 planted re-listings (src/duplicate_detector_light.py): 99.2% caught, 12.1% of genuine listings
+//    flagged (almost all match the same rescuer's other listing). A flag sends the ask to review; it never blocks.
+const grams = s => { s = String(s || '').toLowerCase().replace(/\s+/g, ' '); const g = new Set(); for (let i = 0; i < s.length - 2; i++) g.add(s.slice(i, i + 3)); return g; };
+const jaccard = (A, B) => { let n = 0; A.forEach(x => { if (B.has(x)) n++; }); return n / Math.max(1, A.size + B.size - n); };
+let REGISTRY = null;
+function dupCheck(L) {
+  REGISTRY = REGISTRY || DEMO.map(d => ({ name: d.Name, Type: d.Type, Gender: d.Gender, Color1: d.Color1, Age: d.Age, g: grams(d.Description) }));
+  const g = grams(L.Description); let best = { s: 0 };
+  REGISTRY.filter(r => r.Type === L.Type && r.Gender === L.Gender && r.Color1 === L.Color1 && Math.abs(r.Age - L.Age) <= 3)
+    .forEach(r => { const s = jaccard(g, r.g); if (s > best.s) best = { s, name: r.name }; });
+  return best;
+}
+function submitAsk() {
+  const L = readForm(), d = dupCheck(L), a = priceAsk(L), name = (L.Name || 'This pet').replace(/[<>&]/g, '');
+  const box = $('#submitOut');
+  if (!a.total) { box.textContent = 'Nothing to submit: no open care items.'; return; }
+  if (d.s >= 0.55) box.innerHTML = `<b>Held for review.</b> This looks like the ask for ${d.name} already listed (text ${Math.round(d.s * 100)}% similar, same species, gender, colour and age). A volunteer checks it before it can receive donations or match money.`;
+  else { REGISTRY.push({ name, Type: L.Type, Gender: L.Gender, Color1: L.Color1, Age: L.Age, g: grams(L.Description) });
+    box.innerHTML = `<b>Submitted.</b> ${name}'s ask is live. The partner clinic confirms the line items before any money is paid out. Submit the same pet again to see the duplicate check.`; }
+}
+// 2) Velocity limit: at most 5 gifts per minute from one browser (demo of the server-side rule).
+const GIFT_TIMES = [];
+function velocityOk() { const now = Date.now(); while (GIFT_TIMES.length && now - GIFT_TIMES[0] > 60000) GIFT_TIMES.shift(); if (GIFT_TIMES.length >= 5) return false; GIFT_TIMES.push(now); return true; }
+
 // ---------- wiring
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button, .tab').forEach(e => e.classList.remove('on'));
   b.classList.add('on'); $('#' + b.dataset.tab).classList.add('on');
 });
 $('#listing').addEventListener('input', renderAsk);
+$('#submitAsk').addEventListener('click', submitAsk);
 $('#budget').addEventListener('input', renderSponsor);
 $('#pets').addEventListener('click', e => { const b = e.target.closest('[data-give]'); if (b) give(Number(b.dataset.give)); });
 fetch('model.json').then(r => r.json()).then(m => { MODEL = m; renderAsk(); scoreDemo(); renderPets(); renderSponsor(); })

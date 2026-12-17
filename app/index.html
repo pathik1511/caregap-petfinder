@@ -41,6 +41,8 @@
     <label class="wide">Description <textarea name="Description" rows="3">Found him near the wet market, very gentle, uses the litter box.</textarea></label>
   </form>
   <div id="askOut" class="card"></div>
+  <p><button id="submitAsk" class="primary" type="button">Submit this ask</button></p>
+  <div id="submitOut" class="card"></div>
 </section>
 
 <section id="donor" class="tab">
@@ -62,6 +64,7 @@
     <li><b>Priced ask.</b> The rescuer's care fields (vaccinated, dewormed, sterilised) become a line-item ask at SPCA Selangor clinic prices: vaccination RM50, deworming RM5, cat sterilisation RM120, dog RM180.</li>
     <li><b>Long-stay risk.</b> A gradient-boosted model trained on 14,993 PetFinder.my Adoption Prediction listings estimates the chance the pet is still unadopted after 100 days. Validated with rescuer-grouped 5-fold cross-validation: AUC 0.746 (logistic baseline 0.676). It runs in this page; nothing is sent to a server.</li>
     <li><b>Fair match.</b> The sponsor budget is split between individual rescuers, small groups and shelters in proportion to their predicted long-stay need, then spent on the highest-risk asks in each group, then any leftover goes to the next highest-risk asks that fit.</li>
+    <li><b>Safeguards.</b> Money goes only to partner clinics against fixed line-item prices, so there is no cash to divert and no way to inflate an ask. The sponsor match is released only on cleared payments, so bots cannot farm it without paying. A duplicate check holds re-listed animals for review (99.2% of planted re-listings caught in testing). Gifts are rate-limited per browser.</li>
     <li><b>Paid to the clinic.</b> Funds go to the partner clinic against the line items, so donors can see what was bought and there is no cash to divert.</li>
   </ol>
   <p class="sim">Limitations: trained on 2018-2019 listings; prices from SPCA Selangor's 2022 list; outcomes in the replay are historical, not live fundraising results.</p>

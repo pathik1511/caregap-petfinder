@@ -1,0 +1,10 @@
+{
+ "threshold": 0.78,
+ "recall_heldout_planted": 0.984,
+ "n_planted_heldout": 250,
+ "false_flag_rate_heldout_originals": 0.08,
+ "n_originals_heldout": 1000,
+ "note": "Real near-duplicates may exist among originals (rescuers do repost), so the false-flag rate is an upper bound.",
+ "flagged_originals": 80,
+ "flagged_matched_to_same_rescuer": 78
+}

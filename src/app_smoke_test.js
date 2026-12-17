@@ -11,3 +11,10 @@ T.scoreDemo(); const it=T.ITEMS(); console.log('demo items',it.length,'risks',it
 for (const B of [0,200,1000,100000]) { const f=T.allocate(it,B); const s=it.filter(i=>f.has(i.id)).reduce((x,i)=>x+i.ask.payableNow,0); console.assert(s<=B,'budget'); console.log('B',B,'funded',f.size,'spent',s); }
 const weird=Object.assign({},T.DEMO[0],{Age:999,Description:'',Name:''}); console.log('edge risk',T.risk(weird).toFixed(3));
 console.log('SMOKE OK');
+// safeguards
+global.DEMO=T.DEMO; const src2=require('fs').readFileSync('app/app.js','utf8');
+const fnSrc=src2.slice(src2.indexOf('const grams'),src2.indexOf('function submitAsk'));
+eval(fnSrc.replace('let REGISTRY = null;','var REGISTRY = null;')+';global.dupCheck=dupCheck;');
+const m0=T.DEMO[0]; const near=Object.assign({},m0,{Description:m0.Description+' Please contact me for details.',Name:'X'});
+console.assert(dupCheck(near).s>=0.55,'dup caught'); const diff=Object.assign({},m0,{Description:'Completely different words about a big brown dog'});
+console.assert(dupCheck(diff).s<0.55,'non-dup passes'); console.log('dup near',dupCheck(near).s.toFixed(2),'diff',dupCheck(diff).s.toFixed(2));
