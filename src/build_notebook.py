@@ -20,8 +20,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score, brier_score_loss, average_precision_score
 SEED = 42; rng = np.random.default_rng(SEED)
-CANDIDATES = ['/kaggle/input/petfinder-adoption-prediction/train/train.csv', 'data/adoption/train/train.csv', '../data/adoption/train/train.csv']
-PATH = next(p for p in CANDIDATES if os.path.exists(p))
+import glob
+CANDIDATES = sorted(glob.glob('/kaggle/input/**/train/train.csv', recursive=True)) + ['data/adoption/train/train.csv', '../data/adoption/train/train.csv']
+PATH = next(p for p in CANDIDATES if os.path.exists(p) and 'adoption' in p.lower() or p.endswith('adoption/train/train.csv') and os.path.exists(p))
 a = pd.read_csv(PATH); print(PATH, a.shape)""")
 md("## 1. Care gap\nCare fields: 1 = yes, 2 = no, 3 = not sure. \"Not sure\" counts as a gap and is flagged for a vet check. Prices: SPCA Selangor clinic list (2022-11-30): vaccination RM50, deworming RM5, cat sterilisation RM120, dog RM180. One vaccine shot is priced (conservative).")
 code("""ster = (a.Sterilized != 1) * a.Type.map({1: 180, 2: 120})
