@@ -27,3 +27,14 @@ NOT YET CLAIMED (BAN-14). Needs a cited conversion rate and gift size, preferabl
 | 3% | RM900 | RM1,500 |
 | 5% | RM1,500 | RM2,500 |
 Plus a sponsor 1:1 match on matched asks (sponsor budget is separate, set by the sponsor).
+
+## Human operating time per 1,000 active users (assumptions, not measured)
+| Task | Volume per month | Time | Hours |
+|---|---|---|---|
+| Review duplicate flags | 100 new asks (assume 1 in 10 users is a rescuer) x 8% flag rate (CLM-16, upper bound) = 8 | 5 min each | 0.7 |
+| Clinic marks line items done (clinic staff, in its own login) | about 10 funded asks x 2 lines | 1 min each | 0.3 (clinic side) |
+| Monthly sponsor report | 1 | 30 min (dashboard export) | 0.5 |
+At volunteer time this is about 1.5 hours a month per 1,000 users. Paid at RM15/hour it would be about RM23.
+
+## Net to clinics with a partly used match
+Donations RM500 (1% conversion, RM50 gift); match applies only to matched asks. Match used 0% / 50% / 100%: RM0 / RM250 / RM500. Payment fees about RM25 on donations (match transfers are a single monthly bank transfer). Net to clinics: RM475 / RM725 / RM975.

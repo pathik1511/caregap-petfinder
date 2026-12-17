@@ -14,6 +14,7 @@
     <button data-tab="rescuer" class="on">1. Rescuer: build an ask</button>
     <button data-tab="donor">2. Donor: fund a pet</button>
     <button data-tab="sponsor">3. Sponsor: match budget</button>
+    <button data-tab="clinic">4. Clinic: confirm care</button>
     <button data-tab="how">How it works</button>
   </nav>
 </header>
@@ -56,6 +57,13 @@
   <h2>Sponsor dashboard: where your match budget goes</h2>
   <label>Monthly match budget (RM) <input id="budget" type="range" min="200" max="3000" step="100" value="1000"> <b id="budgetVal"></b></label>
   <div id="sponsorOut"></div>
+</section>
+
+<section id="clinic" class="tab">
+  <h2>Partner clinic: confirm care and release funds</h2>
+  <p>Money is released to the clinic line by line, only when the clinic marks the procedure done. Donors get a receipt for exactly what their gift paid for.</p>
+  <div id="clinicOut"></div>
+  <div id="receipt" class="card hidden"></div>
 </section>
 
 <section id="how" class="tab">

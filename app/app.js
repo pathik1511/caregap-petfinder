@@ -78,7 +78,7 @@ function allocate(items, B) {
   items.filter(i => !funded.has(i.id)).sort((a, b) => b.p - a.p).forEach(i => { if (i.ask.payableNow <= left) { left -= i.ask.payableNow; funded.add(i.id); } });
   return funded;
 }
-let ITEMS = [], MATCHED = new Set();
+let ITEMS = [], MATCHED = new Set(); const GIFTS = [], DONE = new Set();
 function scoreDemo() {
   ITEMS = DEMO.map(d => Object.assign(d, { ask: priceAsk(d), p: risk(d) })).filter(d => d.ask.total > 0);
   MATCHED = allocate(ITEMS, Number($('#budget').value) / 2); // half the budget is reserved per half-month cycle in the demo
@@ -113,11 +113,33 @@ function give(id) {
   if (!velocityOk()) { $('#checkout').classList.remove('hidden'); $('#checkout').innerHTML = '<b>Slow down.</b> More than 5 gifts in a minute from one browser is paused for a minute. This stops scripted gifts from cycling the sponsor match.'; return; }
   const match = MATCHED.has(id) ? Math.min(amt * MATCH_CAP, i.ask.total - i.raised - amt) : 0;
   i.raised += amt + match;
+  GIFTS.push({ pet: i.Name, id: i.id, amt, match, at: new Date().toLocaleString('en-MY') });
   $('#checkout').classList.remove('hidden');
   $('#checkout').innerHTML = `<h3>Simulated checkout complete</h3><p>You gave ${rm(amt)} for ${i.Name}${match ? `, and the sponsor matched ${rm(match)}` : ''}.
     The money is paid to the partner clinic against: ${i.ask.lines.map(l => l.item.replace(/ \(.*\)/, '')).join(', ')}.</p>
     <p class="sim">No real payment was taken. In production this step is a Stripe Checkout (or DuitNow QR) session paid out to the clinic.</p>`;
   renderPets();
+}
+
+// ---------- 4. Clinic confirmation and donor receipt
+function renderClinic() {
+  const funded = ITEMS.filter(i => i.raised > 0);
+  if (!funded.length) { $('#clinicOut').innerHTML = '<div class="card">No funded asks yet. Give to a pet on the Donor tab, then come back here.</div>'; return; }
+  $('#clinicOut').innerHTML = funded.map(i => `<div class="card"><h3>${i.Name}: ${rm(i.raised)} raised of ${rm(i.ask.total)}</h3>
+    <table><tr><th>Line item</th><th>Price</th><th>Status</th></tr>${i.ask.lines.map((l, k) => {
+      const key = i.id + ':' + k, done = DONE.has(key), covered = i.ask.lines.slice(0, k + 1).reduce((s, x) => s + x.rm, 0) <= i.raised;
+      const status = done ? 'Done, funds released' : l.hold ? 'Held until 4 months old' : covered ? `<button class="primary" data-done="${key}">Mark done</button>` : 'Waiting for funds';
+      return `<tr><td>${l.item.replace(/ \(.*\)/, '')}</td><td>${rm(l.rm)}</td><td>${status}</td></tr>`; }).join('')}</table></div>`).join('');
+}
+function markDone(key) {
+  DONE.add(key); const [id, k] = key.split(':').map(Number), i = ITEMS.find(x => x.id === id), l = i.ask.lines[k];
+  const gifts = GIFTS.filter(g => g.id === id);
+  $('#receipt').classList.remove('hidden');
+  $('#receipt').innerHTML = `<h3>Receipt sent to ${gifts.length} donor${gifts.length === 1 ? '' : 's'}</h3>
+    <p>${l.item.replace(/ \(.*\)/, '')} for ${i.Name} was completed at the partner clinic on ${new Date().toLocaleDateString('en-MY')}. ${rm(l.rm)} was released to the clinic.</p>
+    <p>Gifts that paid for it: ${gifts.map(g => `${rm(g.amt)}${g.match ? ` + ${rm(g.match)} sponsor match` : ''} (${g.at})`).join('; ')}.</p>
+    <p class="sim">Simulated clinic and receipt. In production the clinic confirms from its own login, and the donor gets this by email.</p>`;
+  renderClinic();
 }
 
 // ---------- safeguards
@@ -149,10 +171,11 @@ function velocityOk() { const now = Date.now(); while (GIFT_TIMES.length && now 
 // ---------- wiring
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button, .tab').forEach(e => e.classList.remove('on'));
-  b.classList.add('on'); $('#' + b.dataset.tab).classList.add('on');
+  b.classList.add('on'); $('#' + b.dataset.tab).classList.add('on'); if (b.dataset.tab === 'clinic') renderClinic();
 });
 $('#listing').addEventListener('input', renderAsk);
 $('#submitAsk').addEventListener('click', submitAsk);
+$('#clinicOut').addEventListener('click', e => { const b = e.target.closest('[data-done]'); if (b) markDone(b.dataset.done); });
 $('#budget').addEventListener('input', renderSponsor);
 $('#pets').addEventListener('click', e => { const b = e.target.closest('[data-give]'); if (b) give(Number(b.dataset.give)); });
 fetch('model.json').then(r => r.json()).then(m => { MODEL = m; renderAsk(); scoreDemo(); renderPets(); renderSponsor(); })

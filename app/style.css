@@ -14,4 +14,3 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 .badge.hold{background:#fbeee4;color:var(--warn)}.risk{font-size:28px;font-weight:600}
 button.primary{background:var(--accent);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:inherit;cursor:pointer;min-height:44px}
 .bar{height:10px;background:var(--accent);border-radius:4px}.barwrap{background:#e9ecf1;border-radius:4px;width:100%}
-@media (prefers-reduced-motion:no-preference){nav button,button.primary{transition:background-color .15s ease}}
