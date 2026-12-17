@@ -59,6 +59,41 @@ for name, p in [('logistic baseline', p_lr), ('GBM', p_gbm)]:
 print('base rate', round(y.mean(), 3), '| GBM with random KFold (leaks rescuers):', round(roc_auc_score(y, p_gbm_random), 3))
 top = p_gbm >= np.quantile(p_gbm, 0.8)
 print('long-stay rate top 20% risk:', round(y[top].mean(), 3), boot(lambda i: y[i][top[i]].mean()), '| rest:', round(y[~top].mean(), 3))""")
+md("""## 2b. Photo features (idea from past PetFinder.my winners)
+The 2019 Adoption Prediction 2nd-place team used CNN features of each pet's first photo, and the 2021 Pawpularity winner used pretrained ImageNet features. We test the same idea with MobileNetV2, small enough to run in the visitor's browser. Images are decoded with PIL and resized with a hand-written bilinear resize that `app/photo.js` reproduces exactly. PCA (16 components) is fit inside each training fold. Needs Internet on (Keras downloads the ImageNet weights) and takes about 10 minutes on CPU.""")
+code("""import tensorflow as tf
+from PIL import Image
+from sklearn.decomposition import PCA
+IMG = next((d for d in sorted(glob.glob('/kaggle/input/**/train_images', recursive=True)) + ['../img1', 'img1'] if os.path.isdir(d)), None)
+def bil(x, O=224):
+    H, W, _ = x.shape; x = x.astype(np.float64)
+    iy = (np.arange(O) + 0.5) * H / O - 0.5; fy = np.floor(iy).astype(int); y0 = np.clip(fy, 0, H - 1); y1 = np.clip(fy + 1, 0, H - 1); wy = (iy - fy)[:, None, None]
+    ix = (np.arange(O) + 0.5) * W / O - 0.5; fx = np.floor(ix).astype(int); x0 = np.clip(fx, 0, W - 1); x1 = np.clip(fx + 1, 0, W - 1); wx = (ix - fx)[None, :, None]
+    top = x[y0][:, x0] + (x[y0][:, x1] - x[y0][:, x0]) * wx; bot = x[y1][:, x0] + (x[y1][:, x1] - x[y1][:, x0]) * wx
+    return (top + (bot - top) * wy) / 127.5 - 1
+paths = [os.path.join(IMG, f'{pid}-1.jpg') for pid in a.PetID]; has = np.array([os.path.exists(q) for q in paths])
+net = tf.keras.applications.MobileNetV2(weights='imagenet', include_top=False, pooling='avg', input_shape=(224, 224, 3))
+E = np.zeros((len(a), 1280), np.float32); idx = np.where(has)[0]
+for i in range(0, len(idx), 64):
+    j = idx[i:i + 64]; E[j] = net.predict(np.stack([bil(np.asarray(Image.open(paths[k]).convert('RGB'))) for k in j]).astype(np.float32), verbose=0)
+print('photos found:', int(has.sum()), 'of', len(a))
+def oof_photo(k=16):
+    o = np.zeros(len(y)); X0 = a[F].astype(float).values
+    for tr, va in folds:
+        pca = PCA(k, random_state=SEED).fit(E[tr][has[tr]])
+        def tfm(ix):
+            out = np.full((len(ix), k), np.nan); h = has[ix]; out[h] = pca.transform(E[ix][h]); return out
+        o[va] = gbm_make().fit(np.hstack([X0[tr], tfm(tr)]), y[tr]).predict_proba(np.hstack([X0[va], tfm(va)]))[:, 1]
+    return o
+p_photo = oof_photo()
+print(f"GBM + photo: AUC {roc_auc_score(y, p_photo):.3f} vs {roc_auc_score(y, p_gbm):.3f} without; change CI95 {boot(lambda i: roc_auc_score(y[i], p_photo[i]) - roc_auc_score(y[i], p_gbm[i]), 500)}")""")
+md("### Duplicate photos\nThe same 2019 team found photos re-used across listings. A 64-bit difference hash (dHash) of the first photo finds them; the app computes the same hash in the browser.")
+code("""def dhash(q):
+    g = np.asarray(Image.open(q).convert('L').resize((9, 8), Image.LANCZOS), dtype=np.int16); return int(''.join('1' if b else '0' for b in (g[:, 1:] > g[:, :-1]).flatten()), 2)
+H = pd.Series({pid: dhash(q) for pid, q, h in zip(a.PetID, paths, has) if h}); grp = H.groupby(H).groups
+pairs = [(v[i], v[j]) for v in grp.values() if len(v) > 1 for i in range(len(v)) for j in range(i + 1, len(v))]
+r = a.set_index('PetID').RescuerID
+print('listing pairs sharing a first photo:', len(pairs), '| from different rescuer accounts:', sum(r[x] != r[y] for x, y in pairs))""")
 md("## 3. Calibration and error analysis by rescuer type\nRescuer type is approximated here by how many listings a RescuerID has (1, 2 to 19, 20+). In production it is the account type PetFinder.my already knows. It is used for auditing and recalibration only, never as a model feature.")
 code("""rc = a.RescuerID.map(a.RescuerID.value_counts()); a['rtype'] = np.where(rc == 1, 'individual', np.where(rc >= 20, 'large', 'small'))
 a['y'] = y; a['p'] = p_gbm
