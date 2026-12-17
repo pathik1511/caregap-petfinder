@@ -7,7 +7,7 @@
 | Model inference | RM0 | Runs in the visitor's browser (app/model.js). model.json is 345 KB, cached after the first visit. No server, no API calls |
 | Payment processing (Stripe Malaysia, FPX) | 3% + RM1.00 per donation | Airwallex, 8 June 2026, citing stripe.com/en-my/pricing https://www.airwallex.com/my/blog/payment-gateway-fees-malaysia |
 | Payment processing (DuitNow QR via TNG, approved NGO) | 0% | Approved NGOs keep a full MDR waiver from 2027-01-01 https://says.com/my/news/tng-ewallet-to-charge-merchants-fee-on-qr-payments |
-| Donation ledger / webhook backend | UNVERIFIED | The demo has none (simulated checkout). Production needs a small serverless endpoint; price not yet sourced |
+| Donation ledger / webhook backend | RM0 | Cloudflare Workers free plan: 100,000 requests/day; D1 free: 100,000 rows written/day, 5 GB https://developers.cloudflare.com/workers/platform/pricing/ . 1,000 active users need a few hundred writes a day |
 
 Fixed cost per 1,000 users is RM0 with what is sourced so far. The only cost that scales is the payment fee, and it scales with money raised, not with users.
 
@@ -19,14 +19,17 @@ Fixed cost per 1,000 users is RM0 with what is sourced so far. The only cost tha
 | RM180 | RM6.40 | RM173.60 (96.4%) |
 Break-even: any gift above RM1.03 nets positive. With DuitNow QR for an approved NGO, 100% reaches the clinic.
 
-## Funds raised per 1,000 users
-NOT YET CLAIMED (BAN-14). Needs a cited conversion rate and gift size, preferably Malaysian or animal welfare. Sensitivity grid only, assumptions not sourced:
-| Donor conversion | Avg gift RM30 | Avg gift RM50 |
-|---|---|---|
-| 1% | RM300 | RM500 |
-| 3% | RM900 | RM1,500 |
-| 5% | RM1,500 | RM2,500 |
-Plus a sponsor 1:1 match on matched asks (sponsor budget is separate, set by the sponsor).
+## Funds raised per 1,000 users (scenario, Medium strength)
+Assumptions: 1% of website visitors become donors (M+R Benchmarks via Fundraise Up, 2025, US data: https://fundraiseup.com/blog/average-conversion-nonprofit/ ); gift = the app's default RM50 button (our design choice, below US averages of $76 mobile / $145 desktop, M+R 2025 https://www.2025.mrbenchmarks.com/website-performance.html ).
+| | Per month, 1,000 active users |
+|---|---|
+| Donors (1%) | 10 |
+| Donations at RM50 | RM500 |
+| Sponsor 1:1 match on matched asks (upper bound) | up to RM500 |
+| Payment fees (Stripe FPX, 3% + RM1 each) | RM25 |
+| Hosting, inference, backend | RM0 |
+| Net to clinics | RM475 to RM975 |
+Sensitivity (donations only): 0.5% conversion gives RM250; 3% gives RM1,500. US conversion data; no Malaysian benchmark found yet.
 
 ## Human operating time per 1,000 active users (assumptions, not measured)
 | Task | Volume per month | Time | Hours |
