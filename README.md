@@ -33,3 +33,10 @@ Results files are in `results/`. Costs and sources: `results/cost_model.md`.
 
 ## Licence
 Code: MIT. Documentation: CC BY 4.0. Vet prices in `data/vet_prices.csv` cite their sources.
+
+## Photo features (added 2026-12-17)
+If a rescuer adds a photo, the app reads it on the device (it is never uploaded): MobileNetV2 turns it into 16 numbers that join
+the long-stay model, and a 64-bit photo hash feeds the duplicate-ask check. Under rescuer-grouped 5-fold CV the photo lifts
+long-stay AUC from 0.746 to 0.759 (+0.013, 95% CI +0.007 to +0.019; `results/borrow_image_ablation.json`). The browser
+reproduces the Python features: median probability gap 0.0000005 on 300 photos (`results/parity_photo_result.json`).
+Without a photo the listing-only model is used. Third-party files and credits: `app/THIRD_PARTY.md`.

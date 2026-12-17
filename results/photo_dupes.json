@@ -1,0 +1,9 @@
+{
+ "photos": 14652,
+ "exact_dup_groups": 93,
+ "exact_dup_pairs": 97,
+ "pairs_same_rescuer": 0.639,
+ "pairs_same_species": 1.0,
+ "near_dup_pairs_hamming_1_4_same_bucket": 12,
+ "near_same_rescuer": 2
+}

@@ -2,7 +2,7 @@
 const PRICES = { vacc: 50, deworm: 5, ster: { 1: 180, 2: 120 } }; // SPCA Selangor clinic list (2022), data/vet_prices.csv
 const MIN_STER_AGE = 4; // months; under this, sterilisation money is held
 const MATCH_CAP = 1.0;  // sponsor matches donations 1:1 up to the ask
-let MODEL = null;
+let MODEL = null, MODEL_P = null; // listing-only model; photo model (loaded when a photo is added)
 const $ = s => document.querySelector(s);
 const rm = x => 'RM' + Math.round(x).toLocaleString('en-MY');
 
@@ -18,16 +18,33 @@ function priceAsk(L) {
   return { lines, total, held, payableNow: total - held, q };
 }
 function risk(L) {
-  const x = LongStay.featurize(MODEL, L), p = LongStay.longStayRisk(MODEL, x);
-  return LongStay.recalibrated(MODEL, p, L.rtype || 'individual');
+  // With a photo, use the photo model; without one, the listing-only model. (A missing photo in training data means a listing
+  // with no photos at all, which waits longer, so scoring a photo-less form with the photo model would overstate risk.)
+  const M = (MODEL_P && L.img_pc1 !== undefined) ? MODEL_P : MODEL;
+  const x = LongStay.featurize(M, L), p = LongStay.longStayRisk(M, x);
+  return LongStay.recalibrated(M, p, L.rtype || 'individual');
 }
 function riskWords(p) { return p >= 0.45 ? 'High' : p >= 0.25 ? 'Medium' : 'Low'; }
 
 // ---------- 1. Rescuer
+const PHOTO = { pcs: null, hash: null, url: null };
+async function onPhoto(file) {
+  const out = $('#photoOut'); if (!file) return;
+  if (PHOTO.url) URL.revokeObjectURL(PHOTO.url);
+  PHOTO.url = URL.createObjectURL(file); out.innerHTML = '<p class="sim">Reading the photo on this device (first time loads a 20 MB model)...</p>';
+  try {
+    const img = await Photo.loadImage(PHOTO.url); PHOTO.hash = Photo.dhash(img);
+    MODEL_P = MODEL_P || await (await fetch('model_photo.json')).json(); PHOTO.pcs = await Photo.embed(MODEL_P, img);
+    out.innerHTML = `<img class="thumb" src="${PHOTO.url}" alt="Pet photo preview"><span class="sim"> Photo read. It never leaves this device.</span>`;
+  } catch (e) { console.error('photo', e); PHOTO.pcs = null; out.innerHTML = '<p class="sim">Could not read this photo. The estimate uses the listing fields only.</p>'; }
+  renderAsk();
+}
 function readForm() {
   const f = new FormData($('#listing')), L = {};
   for (const [k, v] of f.entries()) L[k] = (k === 'Name' || k === 'Description' || k === 'rtype') ? v : Number(v);
   L.Breed2 = 0; L.Color1 = 1; L.Color2 = 0; L.Color3 = 0;
+  if (PHOTO.pcs) PHOTO.pcs.forEach((v, i) => { L['img_pc' + (i + 1)] = v; });
+  L.photoHash = PHOTO.hash;
   return L;
 }
 function renderAsk() {
@@ -39,6 +56,7 @@ function renderAsk() {
     <table><tr><th>Item</th><th>Cost</th></tr>${a.lines.map(l => `<tr><td>${l.item}${l.hold ? ' <span class="badge hold">held</span>' : ''}</td><td>${rm(l.rm)}</td></tr>`).join('')}</table>
     <p>${a.held ? `${rm(a.held)} is held until ${name} is old enough to be sterilised. ` : ''}Payable to the partner clinic now: <b>${rm(a.payableNow)}</b>.</p>
     <p>Chance ${name} is still waiting after 100 days: <span class="risk">${Math.round(p * 100)}%</span> (${riskWords(p)}). ${p >= 0.35 ? 'This ask is likely to get sponsor match priority.' : 'Sponsor match goes first to pets who are likely to wait longer.'}</p>
+    <p class="sim">${PHOTO.pcs ? 'Includes the photo, read on this device.' : 'Add a photo to include it in the estimate.'}</p>
     <p class="sim">Estimate from a model trained on 2018-2019 PetFinder.my listings; validated AUC 0.746 on rescuers it never saw. It is a ranking aid, not a promise.</p>`;
 }
 
@@ -150,7 +168,8 @@ const grams = s => { s = String(s || '').toLowerCase().replace(/\s+/g, ' '); con
 const jaccard = (A, B) => { let n = 0; A.forEach(x => { if (B.has(x)) n++; }); return n / Math.max(1, A.size + B.size - n); };
 let REGISTRY = null;
 function dupCheck(L) {
-  REGISTRY = REGISTRY || DEMO.map(d => ({ name: d.Name, Type: d.Type, Gender: d.Gender, Color1: d.Color1, Age: d.Age, g: grams(d.Description) }));
+  REGISTRY = REGISTRY || DEMO.map(d => ({ name: d.Name, Type: d.Type, Gender: d.Gender, Color1: d.Color1, Age: d.Age, g: grams(d.Description), h: null }));
+  if (L.photoHash) { const hit = REGISTRY.find(r => r.h && Photo.hamming(r.h, L.photoHash) <= 6); if (hit) return { s: 1, name: hit.name, photo: true }; }
   const g = grams(L.Description); let best = { s: 0 };
   REGISTRY.filter(r => r.Type === L.Type && r.Gender === L.Gender && r.Color1 === L.Color1 && Math.abs(r.Age - L.Age) <= 3)
     .forEach(r => { const s = jaccard(g, r.g); if (s > best.s) best = { s, name: r.name }; });
@@ -160,8 +179,9 @@ function submitAsk() {
   const L = readForm(), d = dupCheck(L), a = priceAsk(L), name = (L.Name || 'This pet').replace(/[<>&]/g, '');
   const box = $('#submitOut');
   if (!a.total) { box.textContent = 'Nothing to submit: no open care items.'; return; }
-  if (d.s >= 0.55) box.innerHTML = `<b>Held for review.</b> This looks like the ask for ${d.name} already listed (text ${Math.round(d.s * 100)}% similar, same species, gender, colour and age). A volunteer checks it before it can receive donations or match money.`;
-  else { REGISTRY.push({ name, Type: L.Type, Gender: L.Gender, Color1: L.Color1, Age: L.Age, g: grams(L.Description) });
+  if (d.photo) box.innerHTML = `<b>Held for review.</b> This photo matches the one on the ask for ${d.name} already listed, even though the name and text differ. A volunteer checks it before it can receive donations or match money.`;
+  else if (d.s >= 0.55) box.innerHTML = `<b>Held for review.</b> This looks like the ask for ${d.name} already listed (text ${Math.round(d.s * 100)}% similar, same species, gender, colour and age). A volunteer checks it before it can receive donations or match money.`;
+  else { REGISTRY.push({ name, Type: L.Type, Gender: L.Gender, Color1: L.Color1, Age: L.Age, g: grams(L.Description), h: L.photoHash || null });
     box.innerHTML = `<b>Submitted.</b> ${name}'s ask is live. The partner clinic confirms the line items before any money is paid out. Submit the same pet again to see the duplicate check.`; }
 }
 // 2) Velocity limit: at most 5 gifts per minute from one browser (demo of the server-side rule).
@@ -175,6 +195,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 });
 $('#listing').addEventListener('input', renderAsk);
 $('#submitAsk').addEventListener('click', submitAsk);
+$('#photoIn').addEventListener('change', e => onPhoto(e.target.files[0]));
 $('#clinicOut').addEventListener('click', e => { const b = e.target.closest('[data-done]'); if (b) markDone(b.dataset.done); });
 $('#budget').addEventListener('input', renderSponsor);
 $('#pets').addEventListener('click', e => { const b = e.target.closest('[data-give]'); if (b) give(Number(b.dataset.give)); });

@@ -1,0 +1,8 @@
+{
+ "pairs": 97,
+ "text_check_catches": 45,
+ "text_check_misses": 52,
+ "misses_cross_rescuer": 28,
+ "cross_rescuer_pairs": 35,
+ "gate_fails": 23
+}

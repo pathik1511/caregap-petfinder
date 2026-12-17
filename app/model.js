@@ -26,7 +26,7 @@
       desc_len: (L.Description || '').length, desc_words: desc ? desc.split(/\s+/).length : 0,
       name_missing: L.Name ? 0 : 1, mixed_breed: (L.Breed1 === 307 || (L.Breed2 || 0) > 0) ? 1 : 0, fee_free: (L.Fee || 0) === 0 ? 1 : 0
     });
-    return model.features.map(f => (d[f] === undefined ? 0 : Number(d[f])));
+    return model.features.map(f => (d[f] === undefined || d[f] === null ? (f.startsWith('img_') ? NaN : 0) : Number(d[f])));
   }
   const api = { longStayRisk, recalibrated, featurize, rawScore };
   if (typeof module !== 'undefined') module.exports = api; else root.LongStay = api;

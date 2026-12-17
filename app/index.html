@@ -40,6 +40,8 @@
     <label>State <select name="State"><option value="41326">Selangor</option><option value="41401">Kuala Lumpur</option><option value="41327">Penang</option><option value="41336">Johor</option><option value="41330">Perak</option></select></label>
     <label>You are <select name="rtype"><option value="individual">An individual rescuer</option><option value="small">A small group (2 to 19 animals listed)</option><option value="large">A shelter (20+ animals listed)</option></select></label>
     <label class="wide">Description <textarea name="Description" rows="3">Found him near the wet market, very gentle, uses the litter box.</textarea></label>
+    <label class="wide">Photo of the pet (read on your device, never uploaded) <input id="photoIn" type="file" accept="image/*"></label>
+    <div id="photoOut" class="wide"></div>
   </form>
   <div id="askOut" class="card"></div>
   <p><button id="submitAsk" class="primary" type="button">Submit this ask</button></p>
@@ -79,6 +81,7 @@
 </section>
 </main>
 <script src="model.js"></script>
+<script src="photo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
