@@ -1,0 +1,8 @@
+# Competition data is not redistributed (PetFinder.my rules 4b). Download it from Kaggle into data/adoption/.
+data/adoption/
+data/pawpularity/
+data/raw/
+logs/
+*.npy
+__pycache__/
+.ipynb_checkpoints/

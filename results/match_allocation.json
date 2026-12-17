@@ -1,0 +1,298 @@
+{
+ "B=5000": {
+  "random": {
+   "spent": [
+    4666.775,
+    3338.375,
+    4995.125
+   ],
+   "animals_funded": [
+    25.41,
+    17.975,
+    31.025
+   ],
+   "share_rm_to_long_stay": [
+    0.259,
+    0.0,
+    0.631
+   ],
+   "share_rm_to_individual": [
+    0.278,
+    0.036,
+    0.639
+   ],
+   "individual_share_of_long_stay_need": [
+    0.453,
+    0.376,
+    0.532
+   ],
+   "escrow_share": [
+    0.543,
+    0.315,
+    0.745
+   ]
+  },
+  "risk": {
+   "spent": [
+    4354.725,
+    2270.5,
+    4990.125
+   ],
+   "animals_funded": [
+    24.505,
+    12.0,
+    42.075
+   ],
+   "share_rm_to_long_stay": [
+    0.81,
+    0.36,
+    1.0
+   ],
+   "share_rm_to_individual": [
+    0.387,
+    0.0,
+    0.912
+   ],
+   "individual_share_of_long_stay_need": [
+    0.453,
+    0.376,
+    0.532
+   ],
+   "escrow_share": [
+    0.113,
+    0.0,
+    0.574
+   ]
+  },
+  "risk_fair": {
+   "spent": [
+    3179.3,
+    1257.875,
+    4775.25
+   ],
+   "animals_funded": [
+    19.475,
+    7.0,
+    37.075
+   ],
+   "share_rm_to_long_stay": [
+    0.773,
+    0.416,
+    1.0
+   ],
+   "share_rm_to_individual": [
+    0.327,
+    0.0,
+    0.826
+   ],
+   "individual_share_of_long_stay_need": [
+    0.453,
+    0.376,
+    0.532
+   ],
+   "escrow_share": [
+    0.073,
+    0.0,
+    0.36
+   ]
+  }
+ },
+ "B=10000": {
+  "random": {
+   "spent": [
+    9650.15,
+    8670.5,
+    9985.125
+   ],
+   "animals_funded": [
+    51.93,
+    44.975,
+    61.075
+   ],
+   "share_rm_to_long_stay": [
+    0.279,
+    0.083,
+    0.569
+   ],
+   "share_rm_to_individual": [
+    0.273,
+    0.075,
+    0.535
+   ],
+   "individual_share_of_long_stay_need": [
+    0.454,
+    0.381,
+    0.541
+   ],
+   "escrow_share": [
+    0.541,
+    0.384,
+    0.677
+   ]
+  },
+  "risk": {
+   "spent": [
+    9610.3,
+    8569.0,
+    9995.125
+   ],
+   "animals_funded": [
+    53.495,
+    39.0,
+    76.05
+   ],
+   "share_rm_to_long_stay": [
+    0.776,
+    0.512,
+    1.0
+   ],
+   "share_rm_to_individual": [
+    0.424,
+    0.086,
+    0.732
+   ],
+   "individual_share_of_long_stay_need": [
+    0.454,
+    0.381,
+    0.541
+   ],
+   "escrow_share": [
+    0.155,
+    0.0,
+    0.406
+   ]
+  },
+  "risk_fair": {
+   "spent": [
+    8386.575,
+    4578.875,
+    9820.125
+   ],
+   "animals_funded": [
+    47.555,
+    22.95,
+    70.025
+   ],
+   "share_rm_to_long_stay": [
+    0.747,
+    0.466,
+    0.972
+   ],
+   "share_rm_to_individual": [
+    0.301,
+    0.195,
+    0.542
+   ],
+   "individual_share_of_long_stay_need": [
+    0.454,
+    0.381,
+    0.541
+   ],
+   "escrow_share": [
+    0.18,
+    0.0,
+    0.438
+   ]
+  }
+ },
+ "B=20000": {
+  "random": {
+   "spent": [
+    19695.125,
+    18572.5,
+    20000.0
+   ],
+   "animals_funded": [
+    106.1,
+    97.0,
+    116.025
+   ],
+   "share_rm_to_long_stay": [
+    0.286,
+    0.146,
+    0.468
+   ],
+   "share_rm_to_individual": [
+    0.279,
+    0.133,
+    0.43
+   ],
+   "individual_share_of_long_stay_need": [
+    0.452,
+    0.378,
+    0.537
+   ],
+   "escrow_share": [
+    0.557,
+    0.448,
+    0.642
+   ]
+  },
+  "risk": {
+   "spent": [
+    19542.7,
+    17444.375,
+    19990.125
+   ],
+   "animals_funded": [
+    106.605,
+    89.0,
+    129.05
+   ],
+   "share_rm_to_long_stay": [
+    0.716,
+    0.526,
+    0.9
+   ],
+   "share_rm_to_individual": [
+    0.413,
+    0.211,
+    0.636
+   ],
+   "individual_share_of_long_stay_need": [
+    0.452,
+    0.378,
+    0.537
+   ],
+   "escrow_share": [
+    0.244,
+    0.083,
+    0.409
+   ]
+  },
+  "risk_fair": {
+   "spent": [
+    18672.4,
+    15579.5,
+    19796.25
+   ],
+   "animals_funded": [
+    102.32,
+    77.0,
+    122.025
+   ],
+   "share_rm_to_long_stay": [
+    0.694,
+    0.508,
+    0.875
+   ],
+   "share_rm_to_individual": [
+    0.283,
+    0.236,
+    0.339
+   ],
+   "individual_share_of_long_stay_need": [
+    0.452,
+    0.378,
+    0.537
+   ],
+   "escrow_share": [
+    0.244,
+    0.081,
+    0.435
+   ]
+  }
+ },
+ "note": "each metric: [mean, 2.5th pct, 97.5th pct] over 200 simulated months",
+ "month_total_ask_rm_mean": 321365.0
+}

@@ -1,0 +1,21 @@
+{
+ "ngo": {
+  "total_rm": 3854585,
+  "median_ask_rm_nonzero": 180.0,
+  "share_with_ask": 0.838
+ },
+ "private_low": {
+  "total_rm": 5942705,
+  "median_ask_rm_nonzero": 400.0,
+  "share_with_ask": 0.838
+ },
+ "private_high": {
+  "total_rm": 19077025,
+  "median_ask_rm_nonzero": 1500.0,
+  "share_with_ask": 0.838
+ },
+ "share_needing_vet_check": 0.181,
+ "n_listings": 14993,
+ "n_animals": 23630,
+ "share_age_under_4m_with_ster_gap": 0.512
+}

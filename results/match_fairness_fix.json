@@ -1,0 +1,112 @@
+{
+ "auc_before": 0.7459,
+ "auc_after": 0.7598,
+ "individual": {
+  "n": 3783,
+  "obs": 0.437,
+  "pred_before": 0.33,
+  "pred_after": 0.436
+ },
+ "small": {
+  "n": 6731,
+  "obs": 0.26,
+  "pred_before": 0.278,
+  "pred_after": 0.26
+ },
+ "large": {
+  "n": 4479,
+  "obs": 0.178,
+  "pred_before": 0.249,
+  "pred_after": 0.177
+ },
+ "B=10000": {
+  "random": {
+   "share_rm_to_long_stay": [
+    0.279,
+    0.083,
+    0.515
+   ],
+   "share_rm_to_individual": [
+    0.285,
+    0.072,
+    0.515
+   ],
+   "escrow_share": [
+    0.553,
+    0.412,
+    0.679
+   ],
+   "individual_share_of_long_stay_need": [
+    0.454,
+    0.377,
+    0.53
+   ]
+  },
+  "risk": {
+   "share_rm_to_long_stay": [
+    0.763,
+    0.473,
+    0.998
+   ],
+   "share_rm_to_individual": [
+    0.448,
+    0.074,
+    0.771
+   ],
+   "escrow_share": [
+    0.161,
+    0.0,
+    0.426
+   ],
+   "individual_share_of_long_stay_need": [
+    0.454,
+    0.377,
+    0.53
+   ]
+  },
+  "risk_recal": {
+   "share_rm_to_long_stay": [
+    0.792,
+    0.536,
+    0.976
+   ],
+   "share_rm_to_individual": [
+    0.81,
+    0.45,
+    1.0
+   ],
+   "escrow_share": [
+    0.186,
+    0.012,
+    0.427
+   ],
+   "individual_share_of_long_stay_need": [
+    0.454,
+    0.377,
+    0.53
+   ]
+  },
+  "risk_recal_quota": {
+   "share_rm_to_long_stay": [
+    0.745,
+    0.493,
+    0.955
+   ],
+   "share_rm_to_individual": [
+    0.508,
+    0.372,
+    0.795
+   ],
+   "escrow_share": [
+    0.169,
+    0.0,
+    0.494
+   ],
+   "budget_used": [
+    0.808,
+    0.441,
+    0.978
+   ]
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "B=5000": {
+  "budget_used": [
+   0.999,
+   0.996,
+   1.0
+  ],
+  "share_rm_to_long_stay": [
+   0.765,
+   0.505,
+   0.971
+  ],
+  "share_rm_to_individual": [
+   0.655,
+   0.44,
+   0.958
+  ],
+  "individual_share_of_long_stay_need": [
+   0.453,
+   0.376,
+   0.532
+  ],
+  "escrow_share": [
+   0.109,
+   0.0,
+   0.362
+  ],
+  "animals_funded": [
+   34.87,
+   24.0,
+   51.0
+  ]
+ },
+ "B=10000": {
+  "budget_used": [
+   1.0,
+   0.998,
+   1.0
+  ],
+  "share_rm_to_long_stay": [
+   0.748,
+   0.496,
+   0.935
+  ],
+  "share_rm_to_individual": [
+   0.539,
+   0.399,
+   0.805
+  ],
+  "individual_share_of_long_stay_need": [
+   0.454,
+   0.381,
+   0.541
+  ],
+  "escrow_share": [
+   0.168,
+   0.018,
+   0.378
+  ],
+  "animals_funded": [
+   61.85,
+   49.0,
+   84.05
+  ]
+ },
+ "B=20000": {
+  "budget_used": [
+   1.0,
+   0.999,
+   1.0
+  ],
+  "share_rm_to_long_stay": [
+   0.699,
+   0.526,
+   0.874
+  ],
+  "share_rm_to_individual": [
+   0.473,
+   0.399,
+   0.608
+  ],
+  "individual_share_of_long_stay_need": [
+   0.452,
+   0.378,
+   0.537
+  ],
+  "escrow_share": [
+   0.231,
+   0.081,
+   0.396
+  ],
+  "animals_funded": [
+   115.975,
+   99.975,
+   139.0
+  ]
+ }
+}

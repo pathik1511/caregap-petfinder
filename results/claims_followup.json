@@ -1,0 +1,17 @@
+{
+ "clm03_qwk_random_kfold": 0.3958,
+ "clm03_qwk_group_kfold": 0.369,
+ "longstay_auc_random_kfold": 0.7742,
+ "longstay_auc_group_kfold": 0.7459,
+ "clm02_top20_rate": 0.5682,
+ "clm02_rest_rate": 0.2079,
+ "clm02_top20_ci95": [
+  0.5357,
+  0.5962
+ ],
+ "clm02_rest_ci95": [
+  0.1871,
+  0.2271
+ ],
+ "clm02_n_top": 2999
+}

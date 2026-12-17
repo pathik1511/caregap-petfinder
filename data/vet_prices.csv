@@ -1,0 +1,8 @@
+item,species,tier,price_low_rm,price_high_rm,source,source_date,strength
+sterilisation,cat,ngo,120,140,"SPCA Selangor clinic price list https://www.spca.org.my/?p=2476 (high adds RM20 heat/pregnant surcharge)",2022-11-30,Strong (host-adjacent judge's org)
+sterilisation,dog,ngo,180,200,"SPCA Selangor clinic price list https://www.spca.org.my/?p=2476 (high adds RM20 surcharge)",2022-11-30,Strong
+vaccination,any,ngo,50,50,"SPCA Selangor clinic price list https://www.spca.org.my/?p=2476 (per vaccination)",2022-11-30,Strong
+deworming,any,ngo,5,5,"SPCA Selangor clinic price list https://www.spca.org.my/?p=2476",2022-11-30,Strong
+sterilisation,cat,private,120,250,"RinggitPlus https://ringgitplus.com/en/blog/financial-planning/are-you-kitten-me-the-real-cost-of-a-cat-in-malaysia.html",2025-08-01,Medium
+vaccination,cat,private,40,80,"RinggitPlus (per shot) same URL",2025-08-01,Medium
+sterilisation,dog,private,400,1500,"malaysia4u indicative 2026 ranges https://malaysia4u.com/tools/pet-costs (no sources named)",2026,Weak

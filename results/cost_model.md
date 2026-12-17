@@ -1,0 +1,29 @@
+# Cost per 1,000 active users (draft, 2026-12-17)
+
+## Running cost per month
+| Item | Cost | Source / note |
+|---|---|---|
+| Static hosting (Cloudflare Pages) | RM0 | "All plans come with unlimited sites, seats, requests, and bandwidth" https://www.cloudflare.com/products/pages ; free plan: 500 builds/month, 20,000 files, 25 MiB per file https://developers.cloudflare.com/pages/platform/limits |
+| Model inference | RM0 | Runs in the visitor's browser (app/model.js). model.json is 345 KB, cached after the first visit. No server, no API calls |
+| Payment processing (Stripe Malaysia, FPX) | 3% + RM1.00 per donation | Airwallex, 8 June 2026, citing stripe.com/en-my/pricing https://www.airwallex.com/my/blog/payment-gateway-fees-malaysia |
+| Payment processing (DuitNow QR via TNG, approved NGO) | 0% | Approved NGOs keep a full MDR waiver from 2027-01-01 https://says.com/my/news/tng-ewallet-to-charge-merchants-fee-on-qr-payments |
+| Donation ledger / webhook backend | UNVERIFIED | The demo has none (simulated checkout). Production needs a small serverless endpoint; price not yet sourced |
+
+Fixed cost per 1,000 users is RM0 with what is sourced so far. The only cost that scales is the payment fee, and it scales with money raised, not with users.
+
+## Per-donation margin (Stripe FPX)
+| Gift | Fee | Reaches clinic |
+|---|---|---|
+| RM10 | RM1.30 | RM8.70 (87%) |
+| RM50 (median priced ask is RM180) | RM2.50 | RM47.50 (95%) |
+| RM180 | RM6.40 | RM173.60 (96.4%) |
+Break-even: any gift above RM1.03 nets positive. With DuitNow QR for an approved NGO, 100% reaches the clinic.
+
+## Funds raised per 1,000 users
+NOT YET CLAIMED (BAN-14). Needs a cited conversion rate and gift size, preferably Malaysian or animal welfare. Sensitivity grid only, assumptions not sourced:
+| Donor conversion | Avg gift RM30 | Avg gift RM50 |
+|---|---|---|
+| 1% | RM300 | RM500 |
+| 3% | RM900 | RM1,500 |
+| 5% | RM1,500 | RM2,500 |
+Plus a sponsor 1:1 match on matched asks (sponsor budget is separate, set by the sponsor).

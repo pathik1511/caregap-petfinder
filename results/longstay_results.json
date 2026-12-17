@@ -1,0 +1,130 @@
+{
+ "base_rate": {
+  "auc": 0.5,
+  "pr_auc": 0.2638,
+  "brier": 0.202
+ },
+ "logistic": {
+  "auc": 0.6758,
+  "pr_auc": 0.4445,
+  "brier": 0.1857,
+  "auc_ci95": [
+   0.66,
+   0.692
+  ],
+  "long_stay_rate_top20pct": 0.4752,
+  "long_stay_rate_bottom80pct": 0.2311
+ },
+ "gbm": {
+  "auc": 0.7459,
+  "pr_auc": 0.5285,
+  "brier": 0.1701,
+  "auc_ci95": [
+   0.732,
+   0.76
+  ],
+  "long_stay_rate_top20pct": 0.5682,
+  "long_stay_rate_bottom80pct": 0.2079
+ },
+ "n": 14993,
+ "positives": 4197,
+ "rescuers": 5595,
+ "segments": {
+  "Type=1": {
+   "n": 8132,
+   "pos_rate": 0.297,
+   "auc": 0.754,
+   "mean_pred": 0.299
+  },
+  "Type=2": {
+   "n": 6861,
+   "pos_rate": 0.26,
+   "auc": 0.733,
+   "mean_pred": 0.261
+  },
+  "rescuer_type=large (20+)": {
+   "n": 4479,
+   "pos_rate": 0.178,
+   "auc": 0.779,
+   "mean_pred": 0.249
+  },
+  "rescuer_type=single-listing": {
+   "n": 3783,
+   "pos_rate": 0.437,
+   "auc": 0.708,
+   "mean_pred": 0.33
+  },
+  "rescuer_type=small (2-19)": {
+   "n": 6731,
+   "pos_rate": 0.26,
+   "auc": 0.733,
+   "mean_pred": 0.278
+  },
+  "age_band=0-3m": {
+   "n": 7952,
+   "pos_rate": 0.185,
+   "auc": 0.702,
+   "mean_pred": 0.194
+  },
+  "age_band=4-12m": {
+   "n": 4259,
+   "pos_rate": 0.381,
+   "auc": 0.692,
+   "mean_pred": 0.375
+  },
+  "age_band=1-5y": {
+   "n": 2390,
+   "pos_rate": 0.409,
+   "auc": 0.738,
+   "mean_pred": 0.403
+  },
+  "age_band=5y+": {
+   "n": 392,
+   "pos_rate": 0.329,
+   "auc": 0.724,
+   "mean_pred": 0.322
+  }
+ },
+ "calibration_deciles": [
+  [
+   0.058,
+   0.055
+  ],
+  [
+   0.097,
+   0.106
+  ],
+  [
+   0.129,
+   0.138
+  ],
+  [
+   0.164,
+   0.177
+  ],
+  [
+   0.208,
+   0.212
+  ],
+  [
+   0.26,
+   0.256
+  ],
+  [
+   0.326,
+   0.31
+  ],
+  [
+   0.411,
+   0.408
+  ],
+  [
+   0.51,
+   0.495
+  ],
+  [
+   0.656,
+   0.641
+  ]
+ ]
+}
